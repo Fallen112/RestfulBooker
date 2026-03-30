@@ -63,18 +63,13 @@ def test_partial_update_booking(created_booking_id, auth_token):
 
 def test_delete_booking(auth_token):
     """Тест: удаление бронирования"""
-    # Сначала создаём
     create = CreateBooking()
     create.create_booking(valid_booking_payload())
     create.check_response_is_200()
     booking_id = create.get_booking_id()
-
-    # Потом удаляем
     delete = DeleteBooking()
     delete.delete_by_id(booking_id, auth_token)
     delete.check_response_is_201()
-
-    # Проверяем, что удалилось
     get = GetBooking()
     get.get_by_id(booking_id)
     get.check_response_is_404()
@@ -83,7 +78,6 @@ def test_delete_booking(auth_token):
 def test_update_booking_without_token(created_booking_id):
     """Тест: обновление без токена (должно вернуть 403)"""
     update = UpdateBooking()
-    # Не передаём токен, вызываем напрямую
     update._send_request("PUT", f"/booking/{created_booking_id}", json=updated_booking_payload())
     update.check_response_is_403()
 
